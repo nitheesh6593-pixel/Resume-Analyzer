@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ResumePulse AI - a modern resume analysis studio.">
+  <title>ResumePulse AI | Resume Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">R<span>✦</span></span><span>resume<span class="brand-light">pulse</span><small>CAREER INTELLIGENCE STUDIO</small></span></a>
+    <div class="top-actions"><span class="status-dot"></span><span class="status-text">LOCAL ANALYSIS MODE</span><button class="help-btn" id="howBtn">How it works ↗</button></div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span></span> YOUR NEXT OPPORTUNITY STARTS HERE</div>
+      <h1>Make your resume<br><em>impossible to ignore.</em></h1>
+      <p class="hero-copy">Get a clearer picture of your resume, uncover missing skills, and see how well it aligns with your target role.</p>
+      <div class="hero-stats"><div><strong>01</strong><span>Upload or paste</span></div><i></i><div><strong>02</strong><span>Analyze instantly</span></div><i></i><div><strong>03</strong><span>Improve with insight</span></div></div>
+    </section>
+
+    <section class="workspace">
+      <div class="section-heading"><div><span class="mini-label">ANALYSIS WORKSPACE</span><h2>Build your profile snapshot</h2></div><span class="secure-tag">◈ PRIVATE IN THIS BROWSER</span></div>
+      <div class="input-grid">
+        <article class="panel resume-panel">
+          <div class="panel-head"><div class="panel-icon violet">▤</div><div><h3>Your resume</h3><p>Paste your resume text or upload a text file.</p></div><span class="step">01</span></div>
+          <label class="dropzone" for="fileInput" id="dropzone">
+            <span class="upload-icon">↑</span><strong>Drop your .txt file here</strong><span>or <u>browse files</u></span><small>TXT files · Your content stays in this browser</small>
+          </label>
+          <input type="file" id="fileInput" accept=".txt,text/plain" hidden>
+          <div class="field-label"><label for="resumeText">RESUME CONTENT</label><span id="resumeCount">0 characters</span></div>
+          <textarea id="resumeText" placeholder="Paste your resume here...
+
+Example:
+Alex Morgan
+Frontend Developer
+Skills: HTML, CSS, JavaScript, React
+Experience: Built responsive websites and collaborated with design teams...
+Education: B.Sc. Computer Science"></textarea>
+          <div class="panel-foot"><span>✧ Tip: Include skills, projects, education & experience.</span><button class="text-btn" id="sampleBtn">Load sample resume ↗</button></div>
+        </article>
+
+        <article class="panel role-panel">
+          <div class="panel-head"><div class="panel-icon cyan">⌘</div><div><h3>Target role</h3><p>Tell us what opportunity you're aiming for.</p></div><span class="step">02</span></div>
+          <label class="field-label standalone" for="roleInput">JOB TITLE</label>
+          <input id="roleInput" class="text-input" placeholder="e.g. Frontend Developer">
+          <div class="field-label standalone" for="jobText">JOB DESCRIPTION <span class="optional">OPTIONAL</span></div>
+          <textarea id="jobText" class="job-text" placeholder="Paste the job description here to get a more relevant skill-match report..."></textarea>
+          <div class="role-tip"><span>✦</span><div><strong>Why add a job description?</strong><p>We'll compare the skills mentioned in the role with the skills found in your resume.</p></div></div>
+          <button class="analyze-btn" id="analyzeBtn"><span>Analyze my resume</span><b>↗</b></button>
+          <p class="privacy-note">No account needed · No file is uploaded to a server</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="results" id="results">
+      <div class="results-top"><div><span class="mini-label">YOUR REPORT</span><h2>Resume intelligence</h2><p class="muted">A practical snapshot to help you strengthen your application.</p></div><button class="outline-btn" id="downloadBtn" disabled>↓ Export report</button></div>
+      <div class="empty-state" id="emptyState"><div class="empty-orbit"><span>✦</span></div><h3>Your insights will appear here</h3><p>Add your resume details above and run an analysis to generate your report.</p></div>
+      <div class="report hidden" id="report">
+        <div class="metric-grid">
+          <div class="metric-card score-card"><div class="metric-label">RESUME READINESS <span>✦</span></div><div class="score-line"><strong id="scoreValue">0</strong><span>/100</span><div class="score-ring" id="scoreRing"><div></div></div></div><p id="scoreCaption">Your resume snapshot</p></div>
+          <div class="metric-card"><div class="metric-label">SKILLS FOUND</div><strong class="metric-number" id="skillsValue">0</strong><p>Recognized skills in your resume</p><span class="metric-symbol">⌘</span></div>
+          <div class="metric-card"><div class="metric-label">WORD COUNT</div><strong class="metric-number" id="wordsValue">0</strong><p>Words detected in your resume</p><span class="metric-symbol">≋</span></div>
+          <div class="metric-card"><div class="metric-label">ROLE MATCH</div><strong class="metric-number" id="matchValue">—</strong><p>Skills overlap with target role</p><span class="metric-symbol">◎</span></div>
+        </div>
+        <div class="report-grid">
+          <article class="panel insight-panel"><div class="report-heading"><div><span class="mini-label">01 / SKILL PROFILE</span><h3>Your skill landscape</h3></div><span class="pill">DETECTED</span></div><div id="skillChips" class="chips"></div><div class="sub-divider"></div><div class="report-heading"><div><span class="mini-label">02 / ROLE ALIGNMENT</span><h3>Skills to consider</h3></div></div><p class="small-muted">Skills in the job description that weren't detected in your resume.</p><div id="missingChips" class="chips"></div></article>
+          <article class="panel checklist-panel"><div class="report-heading"><div><span class="mini-label">03 / CONTENT CHECK</span><h3>Resume health check</h3></div></div><div id="checksList"></div></article>
+        </div>
+        <article class="panel recommendations"><div class="report-heading"><div><span class="mini-label">04 / ACTION PLAN</span><h3>Make your next edit count</h3></div><span class="pill purple-pill">PERSONALIZED TIPS</span></div><div id="tipsList" class="tips-grid"></div></article>
+        <p class="disclaimer">ResumePulse provides automated, keyword-based suggestions for learning and editing. It does not predict hiring outcomes or guarantee an interview. Review all suggestions before changing your resume.</p>
+      </div>
+    </section>
+    <footer><span>RESUMEPULSE AI © 2026</span><span>DESIGNED FOR YOUR NEXT CHAPTER <b>✦</b></span></footer>
+  </main>
+
+  <div class="modal hidden" id="howModal"><div class="modal-card"><button class="modal-close" id="closeModal">×</button><span class="mini-label">A QUICK NOTE</span><h2>How ResumePulse works</h2><p>This project runs entirely in your browser. It checks common resume sections, counts words, recognizes a built-in set of skills, and compares those skills with keywords in the job description.</p><p><strong>Good to know:</strong> this is a frontend demo using rule-based analysis, not a trained AI model. Your resume text is not sent to a server. For PDF/DOCX parsing or a real AI model, a secure backend would be needed.</p><button class="analyze-btn modal-ok" id="gotIt">Got it <b>✓</b></button></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
